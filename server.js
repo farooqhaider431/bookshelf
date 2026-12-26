@@ -10,7 +10,34 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use((req, res, next) => {
+  req.body = req.body || {};
+  next();
+});
 app.use(express.static(path.join(__dirname, "public")));
+
+app.use("/api/auth", require("./routes/auth"));
+app.use("/api/search", require("./routes/search"));
+app.use("/api/books", require("./routes/books"));
+app.use("/api/me", require("./routes/me"));
+app.use("/api/shelves", require("./routes/shelves"));
+app.use("/api/admin", require("./routes/admin"));
+
+// Every error from the routes ends up here
+app.use((err, req, res, next) => {
+  if (err.code === 11000) return res.status(409).json({ error: "That already exists" });
+  if (err.name === "ValidationError" || err.name === "CastError") {
+    return res.status(400).json({ error: "Invalid data" });
+  }
+  if (err.status && err.status < 500) return res.status(err.status).json({ error: "Bad request" });
+  console.log(err);
+  res.status(500).json({ error: "Something went wrong" });
+});
+
+if (!process.env.JWT_SECRET) {
+  console.log("Add JWT_SECRET to your .env file");
+  process.exit(1);
+}
 
 // Start the server only after the database connects
 connectDB()
