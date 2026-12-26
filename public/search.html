@@ -8,36 +8,26 @@
 </head>
 <body>
 <div id="wrapper">
-  <div id="header">
-    <h1><a href="index.html">My Bookshelf</a></h1>
-    <p>a personal reading list</p>
-  </div>
-  <div id="menu">
-    <a href="index.html" >My Shelf</a>
-    <a href="search.html" class="current">Search Books</a>
-  </div>
+  <div id="header"></div>
   <div id="content">
     <h2>Search Books</h2>
-    <form id="searchForm">
+    <div id="message"></div>
+    <form id="form">
       <input type="text" id="query" placeholder="Title or author" required>
       <input type="submit" value="Search">
     </form>
-    <div id="message"></div>
+    <p>Explore:
+      <a href="#fiction">Fiction</a> | <a href="#fantasy">Fantasy</a> | <a href="#mystery">Mystery</a> |
+      <a href="#science">Science</a> | <a href="#history">History</a> | <a href="#biography">Biography</a>
+    </p>
+    <h3 id="heading"></h3>
     <div id="results"></div>
+    <p><button id="more" hidden>Load more</button></p>
   </div>
-  <div id="sidebar">
-    <div class="box">
-      <h3>Shelf summary</h3>
-      <ul id="summary"></ul>
-    </div>
-    <div class="box">
-      <h3>About</h3>
-      <p>Search for a book, add it to your shelf, then rate it and write notes.</p>
-    </div>
-  </div>
+  <div id="sidebar"></div>
   <div id="footer">My Bookshelf, 2026. Book data from Open Library.</div>
 </div>
-<script src="js/data.js"></script>
+<script src="js/common.js"></script>
 <script src="js/search.js"></script>
 </body>
 </html>
