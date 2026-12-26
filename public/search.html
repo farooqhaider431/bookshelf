@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Books - My Bookshelf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrapper">
+  <div id="header">
+    <h1><a href="index.html">My Bookshelf</a></h1>
+    <p>a personal reading list</p>
+  </div>
+  <div id="menu">
+    <a href="index.html" >My Shelf</a>
+    <a href="search.html" class="current">Search Books</a>
+  </div>
+  <div id="content">
+    <h2>Search Books</h2>
+    <form id="searchForm">
+      <input type="text" id="query" placeholder="Title or author" required>
+      <input type="submit" value="Search">
+    </form>
+    <div id="message"></div>
+    <div id="results"></div>
+  </div>
+  <div id="sidebar">
+    <div class="box">
+      <h3>Shelf summary</h3>
+      <ul id="summary"></ul>
+    </div>
+    <div class="box">
+      <h3>About</h3>
+      <p>Search for a book, add it to your shelf, then rate it and write notes.</p>
+    </div>
+  </div>
+  <div id="footer">My Bookshelf, 2026. Book data from Open Library.</div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>
